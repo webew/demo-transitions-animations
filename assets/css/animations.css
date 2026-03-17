@@ -1,0 +1,210 @@
+/**** GENERAL ****/
+
+:root {
+	--bg: #0f0f14;
+	--card: #1a1a24;
+	--border: #2e2e42;
+	--accent: #f97316;
+	--demo-bg: #0d0d18;
+	--box-bg: #2dd4bf;
+	--label-color: #6b6b8a;
+	--timing-ball-width: 28px;
+}
+
+body {
+	margin: 0;
+	background-color: var(--bg);
+}
+
+main {
+	display: flex;
+	gap: 20px;
+}
+
+.card {
+	width: 400px;
+	background-color: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 16px;
+	padding: 20px;
+}
+.card-title {
+	font-family: monospace;
+	font-size: 0.8rem;
+	color: var(--accent);
+	letter-spacing: 0.1rem;
+	text-transform: uppercase;
+	margin-bottom: 10px;
+}
+
+.demo {
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+	gap: 15px;
+	padding: 20px;
+	background-color: var(--demo-bg);
+	border-radius: 10px;
+	text-align: center;
+}
+
+.box {
+	width: 80px;
+	height: 80px;
+	border-radius: 8px;
+	background-color: var(--box-bg);
+	cursor: pointer;
+}
+
+.label {
+	font-family: monospace;
+	font-size: 0.7rem;
+	color: var(--label-color);
+}
+
+/**** ANIMATIONS ****/
+
+.animation-fade {
+	animation-name: fadeInOut;
+	animation-duration: 1s;
+	animation-iteration-count: infinite;
+	animation-direction: alternate;
+}
+
+@keyframes fadeInOut {
+	from {
+		opacity: 0;
+		background-color: var(--box-bg);
+	}
+	to {
+		opacity: 1;
+		background-color: var(--accent);
+	}
+}
+
+.animation-slide {
+	animation-name: slide;
+	animation-duration: 1s;
+	animation-iteration-count: infinite;
+	animation-direction: alternate;
+}
+
+@keyframes slide {
+	from {
+		opacity: 1;
+		transform: translate(0px);
+	}
+	to {
+		opacity: 0;
+		transform: translate(-40px);
+	}
+}
+
+.animation-spin {
+	animation-name: spin;
+	animation-duration: 2s;
+	animation-iteration-count: infinite;
+	animation-timing-function: linear;
+	animation-direction: alternate;
+}
+
+@keyframes spin {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.animation-bounce {
+	animation-name: bounce;
+	animation-duration: 0.5s;
+	animation-iteration-count: infinite;
+	/* animation-timing-function: linear; */
+	/* animation-direction: alternate; */
+}
+
+@keyframes bounce {
+	0% {
+		transform: scale(1);
+	}
+	80% {
+		transform: scale(1.2);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+/*** CARD 2 ***/
+
+.demo-2 {
+	flex-direction: column;
+	align-items: stretch;
+}
+
+.timing-row {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin-bottom: 0.6rem;
+}
+.timing-label {
+	font-family: "Space Mono", monospace;
+	font-size: 0.68rem;
+	color: var(--label-color);
+	width: 110px;
+	flex-shrink: 0;
+}
+.timing-track {
+	flex: 1;
+	background: var(--border);
+	border-radius: 4px;
+	height: 28px;
+	overflow: hidden;
+	position: relative;
+}
+.timing-ball {
+	width: var(--timing-ball-width);
+	height: var(--timing-ball-width);
+	border-radius: 6px;
+	background: var(--box-bg);
+	position: absolute;
+	left: 0;
+	animation-name: slideAcross;
+	animation-duration: 2s;
+	animation-iteration-count: infinite;
+	animation-direction: alternate;
+}
+
+/****** ANIMATIONS *******/
+
+@keyframes slideAcross {
+	from {
+		left: 0;
+	}
+	to {
+		left: calc(100% - var(--timing-ball-width));
+	}
+}
+
+/* Vitesses */
+.tf-ease {
+	animation-timing-function: ease;
+}
+.tf-linear {
+	animation-timing-function: linear;
+}
+.tf-ease-in {
+	animation-timing-function: ease-in;
+}
+.tf-ease-out {
+	animation-timing-function: ease-out;
+}
+.tf-ease-in-out {
+	animation-timing-function: ease-in-out;
+}
+.dur-mid {
+	animation: pulse 1.2s ease infinite;
+}
